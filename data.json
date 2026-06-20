@@ -1,0 +1,75 @@
+{
+  "kpis": {
+    "totalPosts": 120,
+    "positiveRate": 0.55,
+    "negativeRate": 0.25,
+    "neutralRate": 0.20,
+    "activeComplaints": 3,
+    "crisisAlerts": 1
+  },
+
+  "sentimentOverTime": [
+    { "date": "2025-01-01", "positive": 10, "negative": 5, "neutral": 3 },
+    { "date": "2025-01-02", "positive": 12, "negative": 4, "neutral": 6 },
+    { "date": "2025-01-03", "positive": 15, "negative": 6, "neutral": 4 }
+  ],
+
+  "topTrends": [
+    { "keyword": "Delivery", "mentions": 20 },
+    { "keyword": "Service", "mentions": 15 },
+    { "keyword": "Price", "mentions": 10 }
+  ],
+
+  "complaints": [
+    {
+      "id": 1,
+      "title": "Late delivery",
+      "channel": "Twitter",
+      "severity": "High",
+      "status": "Open"
+    },
+    {
+      "id": 2,
+      "title": "Damaged item",
+      "channel": "Instagram",
+      "severity": "Medium",
+      "status": "Investigating"
+    }
+  ],
+
+  "insights": [
+    {
+      "id": 1,
+      "text": "Positive sentiment increased slightly this week.",
+      "category": "Sentiment"
+    }
+  ],
+
+  "crisis": [
+    {
+      "id": 1,
+      "type": "Negative Spike",
+      "level": "High",
+      "description": "Sudden increase in negative posts."
+    }
+  ],
+
+  "bi": {
+    "overall": 69,
+    "sentiment": 72,
+    "market": 58,
+    "risk": 35,
+    "risks": [
+      "High negative spike detected",
+      "Customer complaints rising"
+    ],
+    "opportunities": [
+      "Positive trend increasing",
+      "High engagement on Instagram"
+    ],
+    "actions": [
+      "Improve delivery operations",
+      "Respond to top complaints"
+    ]
+  }
+}

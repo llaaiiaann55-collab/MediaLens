@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaLens</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2 class="logo">MediaLens</h2>
+      <p class="subtitle">INTELLIGENCE LAYER</p>
+    </div>
+
+    <ul class="menu">
+      <li onclick="navigate('dashboard')" class="active">Dashboard</li>
+      <li onclick="navigate('sentiment')">Sentiment</li>
+      <li onclick="navigate('trends')">Trends</li>
+      <li onclick="navigate('complaints')">Complaints</li>
+      <li onclick="navigate('insights')">Insights</li>
+      <li onclick="navigate('crisis')">Crisis Analyzer</li>
+      <li onclick="navigate('bi')">BI</li>
+      <li onclick="navigate('settings')">Settings</li>
+    </ul>
+
+    <div class="lang-switch">
+      <span>EN</span> | <span>عربي</span>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrap" id="mainWrap">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <button class="hamburger" onclick="openSidebar()">☰</button>
+      <span class="topbar-title">MediaLens</span>
+      <span class="topbar-company" id="topbarCompany">Acme Corp</span>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-inner">
+
+        <div class="page-header">
+          <h2 id="dashCompanyName">Acme Corp</h2>
+          <p id="dashSources" class="page-sub">
+            YELP • GDELT • TRUSTPILOT • AMAZON • TWITTER • FACEBOOK • 300 TOTAL MENTIONS
+          </p>
+        </div>
+
+        <div id="brandAlert" class="brand-alert"></div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="chart-row">
+
+          <!-- SENTIMENT TREND -->
+          <div class="card chart-card">
+            <h3 class="card-title">SENTIMENT TREND</h3>
+            <canvas id="sentimentChart" height="120"></canvas>
+          </div>
+
+          <div class="side-cards">
+
+            <!-- TRENDING TOPIC -->
+            <div class="card">
+              <p class="card-label">TRENDING TOPIC</p>
+              <p class="card-value" id="trendingTopic"></p>
+              <ul id="trendsList"></ul>
+            </div>
+
+            <!-- TOP PRODUCT -->
+            <div class="card">
+              <p class="card-label">TOP PRODUCT</p>
+              <p class="card-value" id="topProduct"></p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TOP COMPLAINTS -->
+        <div class="card">
+          <p class="card-label">TOP COMPLAINTS</p>
+          <ul id="complaintsList"></ul>
+        </div>
+
+        <!-- PRAISED FEATURES -->
+        <div class="card">
+          <p class="card-label">PRAISED FEATURES</p>
+          <ul id="insightsList"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- باقي الصفحات (سأضيفها لك بعد موافقتك) -->
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<!-- SENTIMENT PAGE -->
+<section id="page-sentiment" class="page">
+  <div class="page-inner">
+
+    <div class="page-header">
+      <h2>Sentiment Analysis</h2>
+      <p class="page-sub">Sentiment breakdown across platforms</p>
+    </div>
+
+    <div class="chart-row">
+      <div class="card chart-card">
+        <h3 class="card-title">Sentiment Over Time</h3>
+        <canvas id="sentimentOverTimeChart"></canvas>
+      </div>
+
+      <div class="side-cards">
+        <div class="card">
+          <p class="card-label">By Source</p>
+          <canvas id="sentimentBySourceChart"></canvas>
+        </div>
+
+        <div class="card">
+          <p class="card-label">Rating Distribution</p>
+          <canvas id="ratingChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- TRENDS PAGE -->
+<section id="page-trends" class="page">
+  <div class="page-inner">
+
+    <div class="page-header">
+      <h2>Trends</h2>
+      <p class="page-sub">Top trending topics</p>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Trending Keywords</p>
+      <ul id="trendsListPage"></ul>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Keyword Cloud</p>
+      <div id="keywordCloud"></div>
+    </div>
+
+  </div>
+</section>
+<!-- COMPLAINTS PAGE -->
+<section id="page-complaints" class="page">
+  <div class="page-inner">
+
+    <div class="page-header">
+      <h2>Complaints</h2>
+      <p class="page-sub">Customer complaints across platforms</p>
+    </div>
+
+    <div class="card">
+      <table class="complaints-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Channel</th>
+            <th>Severity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="complaintsTableBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+<!-- INSIGHTS PAGE -->
+<section id="page-insights" class="page">
+  <div class="page-inner">
+
+    <div class="page-header">
+      <h2>Insights</h2>
+      <p class="page-sub">AI‑generated insights</p>
+    </div>
+
+    <div class="card">
+      <ul id="insightsListPage"></ul>
+    </div>
+
+  </div>
+</section>
+<!-- CRISIS PAGE -->
+<section id="page-crisis" class="page">
+  <div class="page-inner">
+
+    <div class="page-header">
+      <h2>Crisis Analyzer</h2>
+      <p class="page-sub">Real‑time crisis detection</p>
+    </div>
+
+    <div class="card">
+      <ul id="crisisList"></ul>
+    </div>
+
+  </div>
+</section>
+<!-- BI PAGE -->
+<section id="page-bi" class="page">
+  <div class="page-inner">
+
+    <div class="page-header">
+      <h2>Business Intelligence</h2>
+      <p class="page-sub">Scores & strategic insights</p>
+    </div>
+
+    <div class="kpi-grid" id="biScores"></div>
+
+    <div class="card">
+      <p class="card-label">Risks</p>
+      <ul id="biRisks"></ul>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Opportunities</p>
+      <ul id="biOpportunities"></ul>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Action Items</p>
+      <ul id="biActions"></ul>
+    </div>
+
+  </div>
+</section>
+<!-- SETTINGS PAGE -->
+<section id="page-settings" class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <h2>Settings</h2>
+      <p class="page-sub">Preferences & language</p>
+    </div>
+
+    <div class="card">
+      <p>Language Options</p>
+      <button>English</button>
+      <button>العربية</button>
+    </div>
+  </div>
+</section>
